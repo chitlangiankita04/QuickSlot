@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<meta charset="UTF-8">
+<title>Forgot Password</title>
+
+<style>
+body{
+font-family: Arial;
+background:#a5b37c;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.box{
+background:white;
+padding:30px;
+width:350px;
+border-radius:10px;
+text-align:center;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#a5b37c;
+border:none;
+color:white;
+cursor:pointer;
+border-radius:5px;
+}
+
+button:hover{
+background:#163c2e;
+}
+
+.hidden{
+display:none;
+}
+/* ============================= */
+/* 📱 RESPONSIVE START */
+/* ============================= */
+
+/* 🔹 Tablets (1024px) */
+@media (max-width: 1024px){
+
+  .box{
+    width: 80%;
+    padding: 25px;
+  }
+
+}
+
+/* 🔹 Mobile (768px) */
+@media (max-width: 768px){
+
+  body{
+    padding: 20px;
+  }
+
+  .box{
+    width: 100%;
+    padding: 20px;
+    border-radius: 8px;
+  }
+
+  h2{
+    font-size: 22px;
+  }
+
+  input{
+    padding: 9px;
+    font-size: 14px;
+  }
+
+  button{
+    padding: 10px;
+    font-size: 14px;
+  }
+
+}
+
+/* 🔹 Small Mobile (480px) */
+@media (max-width: 480px){
+
+  .box{
+    padding: 15px;
+  }
+
+  h2{
+    font-size: 20px;
+  }
+
+  input{
+    padding: 8px;
+    font-size: 13px;
+  }
+
+  button{
+    padding: 9px;
+    font-size: 13px;
+  }
+
+}
+
+/* ============================= */
+/* 📱 RESPONSIVE END */
+/* ============================= */
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Forgot Password</h2>
+
+<!-- STEP 1 -->
+<div id="step1">
+<input type="email" id="resetEmail" placeholder="Enter your email">
+<button onclick="sendOTP()">Send OTP</button>
+</div>
+
+<!-- STEP 2 -->
+<div id="step2" class="hidden">
+<input type="text" id="otp" placeholder="Enter OTP">
+<button onclick="verifyOTP()">Verify OTP</button>
+</div>
+
+<!-- STEP 3 -->
+<div id="step3" class="hidden">
+<input type="password" id="newPass" placeholder="New Password">
+<button onclick="resetPassword()">Reset Password</button>
+</div>
+
+</div>
+<!-- CHATBOT BUTTON -->
+<!-- <div id="chatbot-btn">💬</div> -->
+
+<!-- CHATBOX -->
+<!-- <div id="chatbox" class="hidden">
+  <div class="chat-header">QuickSlot Bot 🤖</div>
+
+  <div id="chat-messages"></div>
+
+  <div class="chat-input-area">
+    <input type="text" id="chat-input" placeholder="Ask something...">
+    <button onclick="sendMessage()" class="send-btn">
+      <i class="fa fa-paper-plane"></i>
+    </button>
+  </div>
+</div> -->
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script>
+
+// 🔐 INIT EMAILJS
+emailjs.init("yCfblrU6RbN0uxX9x"); // 👈 yaha apni Public Key daal
+
+let generatedOTP = "";
+
+// ✅ STEP 1: SEND OTP
+function sendOTP(){
+
+let email = document.getElementById("resetEmail").value.trim();
+let savedEmail = localStorage.getItem("userEmail");
+
+if(email === ""){
+alert("Enter email ❗");
+return;
+}
+
+if(email !== savedEmail){
+alert("Email not found ❌");
+return;
+}
+
+// generate OTP
+generatedOTP = Math.floor(1000 + Math.random() * 9000);
+
+// send email via EmailJS
+emailjs.send("service_2oy4qah","template_xh1zbib",{
+to_email: email,
+otp: generatedOTP
+})
+.then(function(response){
+
+alert("OTP sent to your email 📩");
+
+document.getElementById("step1").classList.add("hidden");
+document.getElementById("step2").classList.remove("hidden");
+
+},
+function(error){
+alert("Failed to send OTP ❌");
+});
+
+}
+
+
+// ✅ STEP 2: VERIFY OTP
+function verifyOTP(){
+
+let userOTP = document.getElementById("otp").value;
+
+if(userOTP == generatedOTP){
+
+alert("OTP Verified ✅");
+
+document.getElementById("step2").classList.add("hidden");
+document.getElementById("step3").classList.remove("hidden");
+
+}else{
+alert("Wrong OTP ❌");
+}
+
+}
+
+
+// ✅ STEP 3: RESET PASSWORD
+function resetPassword(){
+
+let newPass = document.getElementById("newPass").value.trim();
+
+if(newPass === ""){
+alert("Enter new password ❗");
+return;
+}
+
+// update password in localStorage
+localStorage.setItem("userPass", newPass);
+
+alert("Password reset successful ✅");
+
+window.location.href = "login.html";
+}
+
+</script>
+<!-- <script>
+
+let btn = document.getElementById("chatbot-btn");
+let box = document.getElementById("chatbox");
+let chat = document.getElementById("chat-messages");
+let input = document.getElementById("chat-input");
+
+// open/close chatbot
+btn.onclick = () => {
+
+  if(box.style.display === "flex"){
+    box.style.display = "none";   // close
+  } else {
+    box.style.display = "flex";   // open
+  }
+
+};
+
+// send message
+function sendMessage(){
+
+let msg = input.value.trim();
+
+if(msg === "") return;
+
+// user message
+let userMsg = document.createElement("div");
+userMsg.innerText = "You: " + msg;
+chat.appendChild(userMsg);
+
+// bot reply logic
+let reply = "";
+let m = msg.toLowerCase();
+
+if(m.includes("hi") || m.includes("hello")){
+reply = "Hello 😊 How can I help you?";
+}
+else if(m.includes("booking")){
+reply = "You can book from signup/login page 👍";
+}
+else if(m.includes("time")){
+reply = "We are open from 10 AM to 7 PM ⏰";
+}
+else if(m.includes("contact")){
+reply = "Call us at +91 9054564525 📞";
+}
+else{
+reply = "Sorry 😅 I didn't understand.";
+}
+
+// bot message
+let botMsg = document.createElement("div");
+botMsg.innerText = "Bot: " + reply;
+chat.appendChild(botMsg);
+
+input.value = "";
+chat.scrollTop = chat.scrollHeight;
+
+}
+input.addEventListener("keypress", function(e){
+if(e.key === "Enter"){
+sendMessage();
+}
+});
+
+</script> -->
+</body>
+</html>

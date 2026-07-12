@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/x-icon" href="69408-removebg-preview.png">
+<meta charset="UTF-8">
+<title>Login</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#a5b37c;
+}
+
+/* HEADER */
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:25px 60px;
+}
+
+.logo img{
+height:150px;
+}
+
+.signup{
+font-size:14px;
+}
+
+.signup a{
+color:#2d6cdf;
+text-decoration:none;
+}
+
+/* LOGIN CARD */
+.container{
+display:flex;
+justify-content:center;
+}
+
+.login-card{
+width:420px;
+background:white;
+padding:40px;
+border-radius:10px;
+box-shadow:0 6px 20px rgba(0,0,0,0.08);
+text-align:center;
+}
+
+.login-card h2{
+margin-bottom:25px;
+font-weight:500;
+}
+
+/* SOCIAL */
+.social{
+display:flex;
+justify-content:center;
+gap:15px;
+margin-bottom:25px;
+}
+
+.social button{
+width:90px;
+height:45px;
+border:2px solid #a5b37c;
+background:white;
+border-radius:6px;
+cursor:pointer;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.social img{
+width:20px;
+}
+
+/* DIVIDER */
+.divider{
+display:flex;
+align-items:center;
+margin:25px 0;
+}
+
+.divider span{
+flex:1;
+height:1px;
+background:#ddd;
+}
+
+.divider p{
+margin:0 10px;
+color:#777;
+font-size:14px;
+}
+
+/* INPUT */
+input{
+width:100%;
+border:none;
+border-bottom:1px solid #dcdcdc;
+padding:12px 5px;
+margin-bottom:20px;
+font-size:15px;
+}
+
+/* BUTTON */
+.login-btn{
+width:100%;
+background:#a5b37c;
+color:white;
+border:none;
+padding:14px;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+margin-top:10px;
+}
+
+.login-btn:hover{
+background:#163c2e;
+}
+
+
+/* LINKS */
+.forgot{
+display:block;
+margin-top:18px;
+color:#2d6cdf;
+font-size:14px;
+text-decoration:none;
+}
+
+.terms{
+margin-top:18px;
+font-size:12px;
+color:#666;
+}
+
+.terms a{
+color:#2d6cdf;
+text-decoration:none;
+}
+/* ================= RESPONSIVE ================= */
+
+/* TABLET */
+@media (max-width: 992px){
+
+.header{
+padding:20px 30px;
+}
+
+.logo img{
+height:110px;
+}
+
+.container{
+padding:20px;
+}
+
+.login-card{
+width:100%;
+max-width:420px;
+}
+
+}
+
+/* MOBILE */
+@media (max-width: 600px){
+
+.header{
+flex-direction:column;
+align-items:center;
+text-align:center;
+gap:10px;
+padding:20px;
+}
+
+.logo img{
+height:80px;
+}
+
+.signup{
+font-size:13px;
+}
+
+.container{
+padding:10px;
+}
+
+.login-card{
+width:100%;
+padding:25px 20px;
+}
+
+.login-card h2{
+font-size:20px;
+}
+
+input{
+font-size:14px;
+padding:10px 5px;
+}
+
+.login-btn{
+padding:12px;
+font-size:14px;
+}
+
+.social{
+gap:10px;
+}
+
+.social button{
+width:70px;
+height:40px;
+}
+
+.forgot{
+font-size:13px;
+}
+
+.terms{
+font-size:11px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<div class="logo">
+<img src="69408-removebg-preview.png">
+</div>
+
+<div class="signup">
+Don't have an account?
+<a href="User_Registeration.php">Sign up</a>
+</div>
+</div>
+
+<div class="container">
+<div class="login-card">
+
+<h2>Login</h2>
+
+<div class="social">
+<!-- <a href="https://accounts.google.com/o/oauth2/v2/auth?client_id=1068491264087-4pv3f4eb7702j5a4aek2op0f1nvc344u.apps.googleusercontent.com&redirect_uri=http://localhost/yourproject/google_callback.php&response_type=code&scope=email%20profile">
+<button>
+<img src="https://cdn-icons-png.flaticon.com/512/300/300221.png">
+</button>
+</a> -->
+</div>
+
+<!-- <div class="divider">
+<span></span>
+<p>or</p>
+<span></span>
+</div> -->
+
+<!-- ✅ INPUTS WITH ID -->
+<input type="email" id="email" placeholder="Email">
+<input type="password" id="password" placeholder="Password">
+
+<button class="login-btn" onclick="loginUser()">Login</button>
+
+<a class="forgot" href="forgot.html">Forgotten your password?</a>
+
+<p class="terms">
+By logging in, you agree to our
+<a href="#">Terms of Use</a> &
+<a href="#">Privacy Policy</a>
+</p>
+
+</div>
+</div>
+<!-- CHATBOT BUTTON -->
+<!-- <div id="chatbot-btn">💬</div>
+
+<!-- CHATBOX -->
+<!-- <div id="chatbox" class="hidden">
+  <div class="chat-header">QuickSlot Bot 🤖</div>
+
+  <div id="chat-messages"></div>
+
+  <div class="chat-input-area">
+    <input type="text" id="chat-input" placeholder="Ask something...">
+    <button onclick="sendMessage()" class="send-btn">
+      <i class="fa fa-paper-plane"></i>
+    </button>
+  </div>
+</div> --> -->
+
+<script>
+
+function loginUser(){
+
+let email = document.getElementById("email").value.trim();
+let password = document.getElementById("password").value.trim();
+
+// EMPTY CHECK
+if(email === "" || password === ""){
+alert("Please enter email and password ❗");
+return;
+}
+
+// EMAIL FORMAT CHECK
+if(!email.includes("@") || !email.includes(".")){
+alert("Enter valid email ❗");
+return;
+}
+
+// ✅ GET FROM LOCAL STORAGE
+let savedEmail = localStorage.getItem("userEmail");
+let savedPass = localStorage.getItem("userPass");
+
+// CHECK USER EXISTS
+if(savedEmail === null || savedPass === null){
+alert("No account found! Please sign up first ❗");
+return;
+}
+
+// VALIDATION
+if(email === savedEmail && password === savedPass){
+
+alert("Login Successful ✅");
+
+// save login state
+localStorage.setItem("isLoggedIn", "true");
+
+window.location.href = "appointment.php";
+}
+else{
+alert("Invalid Email or Password ❌");
+}
+
+}
+</script>
+<!-- <script>
+
+let btn = document.getElementById("chatbot-btn");
+let box = document.getElementById("chatbox");
+let chat = document.getElementById("chat-messages");
+let input = document.getElementById("chat-input");
+
+// open/close chatbot
+btn.onclick = () => {
+
+  if(box.style.display === "flex"){
+    box.style.display = "none";   // close
+  } else {
+    box.style.display = "flex";   // open
+  }
+
+};
+
+// send message
+function sendMessage(){
+
+let msg = input.value.trim();
+
+if(msg === "") return;
+
+// user message
+let userMsg = document.createElement("div");
+userMsg.innerText = "You: " + msg;
+chat.appendChild(userMsg);
+
+// bot reply logic
+let reply = "";
+let m = msg.toLowerCase();
+
+if(m.includes("hi") || m.includes("hello")){
+reply = "Hello 😊 How can I help you?";
+}
+else if(m.includes("booking")){
+reply = "You can book from signup/login page 👍";
+}
+else if(m.includes("time")){
+reply = "We are open from 10 AM to 7 PM ⏰";
+}
+else if(m.includes("contact")){
+reply = "Call us at +91 9054564525 📞";
+}
+else{
+reply = "Sorry 😅 I didn't understand.";
+}
+
+// bot message
+let botMsg = document.createElement("div");
+botMsg.innerText = "Bot: " + reply;
+chat.appendChild(botMsg);
+
+input.value = "";
+chat.scrollTop = chat.scrollHeight;
+
+}
+input.addEventListener("keypress", function(e){
+if(e.key === "Enter"){
+sendMessage();
+}
+});
+
+</script> -->
+
+</body>
+</html>
